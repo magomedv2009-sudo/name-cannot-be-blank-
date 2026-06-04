@@ -1,0 +1,854 @@
+/*
+  Стилизация сайта-помощника ИСП
+  Используются современные переменные CSS (Custom Properties)
+  Адаптивная вёрстка построена на Flexbox и CSS Grid
+  Поддерживаются плавная смена тем (светлая/тёмная) и адаптивность
+*/
+
+/* ==========================================================================
+   1. ПЕРЕМЕННЫЕ И НАСТРОЙКА ТЕМЫ
+   ========================================================================== */
+:root {
+  /* Светлая тема (по умолчанию) */
+  --bg-primary: #f4f6f9;
+  --bg-secondary: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  
+  --accent-color: #3b82f6; /* Насыщенный синий */
+  --accent-hover: #2563eb;
+  --accent-gradient: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  --accent-light: #eff6ff;
+  
+  --border-color: #e2e8f0;
+  --shadow-color: rgba(148, 163, 184, 0.12);
+  --card-shadow: 0 10px 25px -5px var(--shadow-color), 0 8px 10px -6px var(--shadow-color);
+  
+  --header-bg: #1e293b;
+  --header-text: #f8fafc;
+  
+  --nav-bg: #ffffff;
+  --nav-text: #475569;
+  --nav-hover: #3b82f6;
+  --nav-border: #f1f5f9;
+  
+  --footer-bg: #0f172a;
+  --footer-text: #94a3b8;
+  
+  /* Цветовые категории для ссылок */
+  --badge-git: #f05032;
+  --badge-python: #3776ab;
+  --badge-web: #f16529;
+  --badge-tools: #10b981;
+}
+
+body.dark-theme {
+  /* Темная тема */
+  --bg-primary: #090d16;
+  --bg-secondary: #131c2e;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  
+  --accent-color: #60a5fa; /* Светло-синий/голубой */
+  --accent-hover: #93c5fd;
+  --accent-gradient: linear-gradient(135deg, #60a5fa, #3b82f6);
+  --accent-light: rgba(59, 130, 246, 0.15);
+  
+  --border-color: #1e293b;
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+  
+  --header-bg: #0f172a;
+  --header-text: #f8fafc;
+  
+  --nav-bg: #131c2e;
+  --nav-text: #cbd5e1;
+  --nav-hover: #60a5fa;
+  --nav-border: #1e293b;
+  
+  --footer-bg: #070a10;
+  --footer-text: #64748b;
+}
+
+/* ==========================================================================
+   2. БАЗОВЫЕ СТИЛИ И СБРОС (RESET)
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+button, input {
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   3. ШАПКА САЙТА (HEADER)
+   ========================================================================== */
+.site-header {
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-icon {
+  font-size: 2.2rem;
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.15);
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.site-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.site-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* Кнопка темы */
+.btn-theme {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 10px 18px;
+  border-radius: 30px;
+  color: #f8fafc;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-theme:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+.btn-theme i {
+  font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   4. НАВИГАЦИЯ (NAV)
+   ========================================================================== */
+.site-nav {
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 10px 15px -3px var(--shadow-color);
+}
+
+.nav-container {
+  overflow-x: auto; /* Для скролла на ультра-мобильных */
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  justify-content: center;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 24px;
+  color: var(--nav-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: var(--nav-hover);
+  background-color: var(--accent-light);
+}
+
+.nav-link.active, .nav-link:active {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+}
+
+/* ==========================================================================
+   5. ОСНОВНОЙ КОНТЕНТ (MAIN) И СЕКЦИИ
+   ========================================================================== */
+.main-content {
+  padding: 40px 20px;
+  flex: 1;
+}
+
+.content-section {
+  background-color: var(--bg-secondary);
+  border-radius: 16px;
+  padding: 30px;
+  margin-bottom: 40px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+  scroll-margin-top: 80px; /* Чтобы при переходе по якорю шапка не перекрывала */
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.section-icon {
+  font-size: 1.8rem;
+  color: var(--accent-color);
+}
+
+.section-header h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.section-description {
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   РАЗДЕЛ 1: РАСПИСАНИЕ (SCHEDULE)
+   ========================================================================== */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.schedule-card {
+  background-color: var(--bg-primary);
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid var(--border-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.schedule-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.card-day {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+.class-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.class-item {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  background-color: var(--bg-secondary);
+  border-radius: 8px;
+  border-left: 4px solid var(--accent-color);
+  border-top: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.class-time {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.class-number {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent-color);
+  margin-top: 2px;
+}
+
+.class-name {
+  font-size: 1.1rem;
+  margin: 4px 0 6px 0;
+  font-weight: 600;
+}
+
+.class-details {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   РАЗДЕЛ 2: ПОЛЕЗНЫЕ ССЫЛКИ (LINKS)
+   ========================================================================== */
+.filter-container {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.filter-btn {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.filter-btn.active {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #ffffff;
+}
+
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.link-card {
+  background-color: var(--bg-primary);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.link-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--card-shadow);
+  border-color: var(--accent-color);
+}
+
+/* Элемент скрытия для фильтрации */
+.link-card.hidden {
+  display: none;
+}
+
+.link-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.link-icon {
+  font-size: 1.5rem;
+  color: var(--accent-color);
+}
+
+.link-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  color: #ffffff;
+}
+
+/* Покраска бейджей в зависимости от категории */
+[data-category="git"] .link-badge { background-color: var(--badge-git); }
+[data-category="python"] .link-badge { background-color: var(--badge-python); }
+[data-category="web"] .link-badge { background-color: var(--badge-web); }
+[data-category="tools"] .link-badge { background-color: var(--badge-tools); }
+
+.link-title {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.link-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  flex: 1; /* Чтобы кнопки всегда были внизу по одной линии */
+}
+
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.link-card:hover .btn-link {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border-color: var(--accent-color);
+}
+
+/* ==========================================================================
+   РАЗДЕЛ 3: ШПАРАГАЛКА (CHEATSHEET)
+   ========================================================================== */
+.cheatsheet-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  background-color: var(--bg-primary);
+  min-width: 600px;
+}
+
+.data-table th, .data-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.data-table th {
+  background-color: rgba(59, 130, 246, 0.08);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tr:hover {
+  background-color: rgba(59, 130, 246, 0.03);
+}
+
+.data-table code {
+  background-color: rgba(59, 130, 246, 0.12);
+  color: var(--accent-color);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Раздел Git команд в шпаргалке */
+.git-quick-sheet {
+  background-color: var(--bg-primary);
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid var(--border-color);
+}
+
+.git-quick-sheet h3 {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.git-commands-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.git-command-card {
+  background-color: var(--bg-secondary);
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+}
+
+.git-command-card code {
+  display: inline-block;
+  background-color: rgba(240, 80, 50, 0.1);
+  color: #f05032;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.git-command-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   РАЗДЕЛ 4: БАЗА ЗНАНИЙ (ИНТЕРАКТИВНЫЙ ГЕНЕРАТОР ТЕРМИНОВ)
+   ========================================================================== */
+.term-widget {
+  max-width: 650px;
+  margin: 0 auto;
+  background-color: var(--bg-primary);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  padding: 24px;
+  box-shadow: var(--card-shadow);
+}
+
+.term-display {
+  background-color: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 28px;
+  border: 1px solid var(--border-color);
+  text-align: center;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+/* Анимация обновления контента */
+.term-display.pulse {
+  animation: pulseAnimation 0.4s ease-in-out;
+}
+
+@keyframes pulseAnimation {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.97); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.term-icon-box {
+  width: 60px;
+  height: 60px;
+  background-color: var(--accent-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-color);
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+}
+
+.term-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--accent-color);
+}
+
+.term-definition {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.term-meta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  background-color: var(--bg-primary);
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+}
+
+.widget-controls {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-primary {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   6. ПОДВАЛ САЙТА (FOOTER)
+   ========================================================================== */
+.site-footer {
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  padding: 40px 0;
+  margin-top: auto;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-copy {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.footer-student {
+  font-size: 0.85rem;
+}
+
+.footer-credits {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ai-credit {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+}
+
+.ai-credit strong {
+  color: #60a5fa;
+}
+
+/* ==========================================================================
+   7. МЕДИА-ЗАПРОСЫ (RESPONSIVE / АДАПТИВНОСТЬ)
+   ========================================================================== */
+
+/* Планшеты (до 992px) */
+@media (max-width: 992px) {
+  .site-title {
+    font-size: 1.6rem;
+  }
+  
+  .content-section {
+    padding: 24px;
+  }
+}
+
+/* Мобильные устройства (до 768px) */
+@media (max-width: 768px) {
+  .header-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .logo-area {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .site-subtitle {
+    margin-top: 2px;
+  }
+  
+  .nav-menu {
+    justify-content: flex-start;
+  }
+  
+  .nav-link {
+    padding: 12px 16px;
+    font-size: 0.85rem;
+  }
+  
+  .content-section {
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  
+  .section-header h2 {
+    font-size: 1.3rem;
+  }
+  
+  .schedule-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .links-grid {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+  
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .footer-credits {
+    text-align: center;
+  }
+
+  /* Для таблиц на мобильном - адаптивный вид через labels */
+  .data-table, .data-table thead, .data-table tbody, .data-table th, .data-table td, .data-table tr {
+    display: block;
+  }
+
+  .data-table thead {
+    display: none; /* Скрываем стандартные заголовки */
+  }
+
+  .data-table tr {
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-secondary);
+    padding: 8px;
+  }
+
+  .data-table td {
+    text-align: right;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    padding-left: 50%;
+  }
+
+  .data-table td:last-child {
+    border-bottom: none;
+  }
+
+  .data-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    width: 45%;
+    text-align: left;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+}
+
+/* Сверхмалые экраны (до 480px) */
+@media (max-width: 480px) {
+  .btn-theme {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .nav-link {
+    padding: 10px 12px;
+    font-size: 0.8rem;
+  }
+}

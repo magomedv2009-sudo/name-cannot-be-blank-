@@ -1,0 +1,341 @@
+<!--
+  Автор: Смирнов Александр
+  Группа: ИСП-101
+  Использованные нейросети: Gemini-3.5-Flash
+  Сайт-помощник для студента 1 курса специальности «Информационные системы и программирование» (ИСП)
+-->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ИСП-Навигатор | Сайт-помощник первокурсника</title>
+  
+  <!-- Подключение Bootstrap Icons для современных адаптивных иконок -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Подключение основного файла стилей -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Шапка сайта с переключателем темы -->
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <i class="bi bi-terminal-fill"></i>
+        </div>
+        <div>
+          <h1 class="site-title">ИСП-Навигатор</h1>
+          <p class="site-subtitle">Спутник первокурсника специальности «Информационные системы и программирование»</p>
+        </div>
+      </div>
+      
+      <!-- Кнопка переключения тем с иконкой -->
+      <button id="theme-toggle" class="btn-theme" aria-label="Переключить цветовую тему">
+        <i class="bi bi-moon-stars-fill" id="theme-icon"></i>
+        <span class="theme-text">Темная тема</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Навигационное меню (якорные ссылки) -->
+  <nav class="site-nav">
+    <div class="container nav-container">
+      <ul class="nav-menu">
+        <li><a href="#schedule" class="nav-link"><i class="bi bi-calendar3"></i> Расписание</a></li>
+        <li><a href="#links" class="nav-link"><i class="bi bi-link-45deg"></i> Полезные ссылки</a></li>
+        <li><a href="#cheatsheet" class="nav-link"><i class="bi bi-journal-code"></i> Шпаргалка</a></li>
+        <li><a href="#term-generator" class="nav-link"><i class="bi bi-cpu"></i> База знаний</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Основной контент сайта -->
+  <main class="container main-content">
+    
+    <!-- Раздел 1: Расписание -->
+    <section id="schedule" class="content-section">
+      <div class="section-header">
+        <i class="bi bi-calendar-check section-icon"></i>
+        <h2>Расписание занятий</h2>
+      </div>
+      <p class="section-description">Актуальное расписание на ключевые учебные дни недели (понедельник и среда). Будь в курсе времени начала пар!</p>
+      
+      <div class="schedule-grid">
+        <!-- Понедельник -->
+        <div class="schedule-card">
+          <div class="card-day">Понедельник</div>
+          <ul class="class-list">
+            <li class="class-item">
+              <span class="class-time"><i class="bi bi-clock"></i> 08:30 - 10:00</span>
+              <span class="class-number">1 пара</span>
+              <strong class="class-name">Основы программирования</strong>
+              <span class="class-details">
+                <i class="bi bi-person-workspace"></i> Лекция &bull; <i class="bi bi-geo-alt"></i> ауд. 302
+              </span>
+            </li>
+            <li class="class-item">
+              <span class="class-time"><i class="bi bi-clock"></i> 10:10 - 11:40</span>
+              <span class="class-number">2 пара</span>
+              <strong class="class-name">Архитектура аппаратных средств</strong>
+              <span class="class-details">
+                <i class="bi bi-tools"></i> Лабораторная &bull; <i class="bi bi-geo-alt"></i> ауд. 405
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Среда -->
+        <div class="schedule-card">
+          <div class="card-day">Среда</div>
+          <ul class="class-list">
+            <li class="class-item">
+              <span class="class-time"><i class="bi bi-clock"></i> 08:30 - 10:00</span>
+              <span class="class-number">1 пара</span>
+              <strong class="class-name">Операционные системы</strong>
+              <span class="class-details">
+                <i class="bi bi-terminal"></i> Практика &bull; <i class="bi bi-geo-alt"></i> ауд. 309
+              </span>
+            </li>
+            <li class="class-item">
+              <span class="class-time"><i class="bi bi-clock"></i> 10:10 - 11:40</span>
+              <span class="class-number">2 пара</span>
+              <strong class="class-name">Базы данных</strong>
+              <span class="class-details">
+                <i class="bi bi-database"></i> Лекция &bull; <i class="bi bi-geo-alt"></i> ауд. 201
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 2: Полезные ссылки -->
+    <section id="links" class="content-section">
+      <div class="section-header">
+        <i class="bi bi-bookmark-star section-icon"></i>
+        <h2>Полезные ссылки</h2>
+      </div>
+      <p class="section-description">Подборка незаменимых ресурсов для обучения, разработки и написания учебных проектов с фильтрацией по категориям.</p>
+      
+      <!-- Фильтры ссылок по категориям (JS Динамический элемент В) -->
+      <div class="filter-container">
+        <button class="filter-btn active" data-filter="all">Все ресурсы</button>
+        <button class="filter-btn" data-filter="git">Git & GitHub</button>
+        <button class="filter-btn" data-filter="python">Python</button>
+        <button class="filter-btn" data-filter="web">Веб-разработка</button>
+        <button class="filter-btn" data-filter="tools">Инструменты</button>
+      </div>
+
+      <div class="links-grid" id="links-grid">
+        <!-- Ссылка 1: Python Doc -->
+        <div class="link-card" data-category="python">
+          <div class="link-header">
+            <i class="bi bi-filetype-py link-icon"></i>
+            <span class="link-badge">Python</span>
+          </div>
+          <h3 class="link-title">Документация Python</h3>
+          <p class="link-desc">Официальное руководство по языку Python. Лучший справочник для проверки синтаксиса и стандартных библиотек.</p>
+          <a href="https://docs.python.org/3/" target="_blank" class="btn-link">Перейти <i class="bi bi-box-arrow-up-right"></i></a>
+        </div>
+
+        <!-- Ссылка 2: MDN Web Docs -->
+        <div class="link-card" data-category="web">
+          <div class="link-header">
+            <i class="bi bi-globe link-icon"></i>
+            <span class="link-badge">Веб-разработка</span>
+          </div>
+          <h3 class="link-title">MDN Web Docs</h3>
+          <p class="link-desc">Самая полная и авторитетная база знаний по веб-технологиям: HTML, CSS и JavaScript от Mozilla.</p>
+          <a href="https://developer.mozilla.org/" target="_blank" class="btn-link">Перейти <i class="bi bi-box-arrow-up-right"></i></a>
+        </div>
+
+        <!-- Ссылка 3: GitHub -->
+        <div class="link-card" data-category="git">
+          <div class="link-header">
+            <i class="bi bi-github link-icon"></i>
+            <span class="link-badge">Git & GitHub</span>
+          </div>
+          <h3 class="link-title">GitHub</h3>
+          <p class="link-desc">Крупнейший веб-сервис для хостинга проектов и их совместной разработки с использованием системы контроля версий Git.</p>
+          <a href="https://github.com" target="_blank" class="btn-link">Перейти <i class="bi bi-box-arrow-up-right"></i></a>
+        </div>
+
+        <!-- Ссылка 4: Stack Overflow -->
+        <div class="link-card" data-category="tools">
+          <div class="link-header">
+            <i class="bi bi-chat-quote link-icon"></i>
+            <span class="link-badge">Инструменты</span>
+          </div>
+          <h3 class="link-title">Stack Overflow</h3>
+          <p class="link-desc">Популярная система вопросов и ответов о программировании. Спасительный круг для решения любых багов в коде.</p>
+          <a href="https://stackoverflow.com" target="_blank" class="btn-link">Перейти <i class="bi bi-box-arrow-up-right"></i></a>
+        </div>
+
+        <!-- Ссылка 5: Replit -->
+        <div class="link-card" data-category="tools">
+          <div class="link-header">
+            <i class="bi bi-code-square link-icon"></i>
+            <span class="link-badge">Инструменты</span>
+          </div>
+          <h3 class="link-title">Онлайн-компилятор Replit</h3>
+          <p class="link-desc">Интерактивная среда разработки прямо в браузере. Позволяет писать и запускать код на десятках языков без установки ПО.</p>
+          <a href="https://replit.com" target="_blank" class="btn-link">Перейти <i class="bi bi-box-arrow-up-right"></i></a>
+        </div>
+
+        <!-- Ссылка 6: Шпаргалка Git -->
+        <div class="link-card" data-category="git">
+          <div class="link-header">
+            <i class="bi bi-git link-icon"></i>
+            <span class="link-badge">Git & GitHub</span>
+          </div>
+          <h3 class="link-title">Интерактивный Git Квест</h3>
+          <p class="link-desc">Удобный интерактивный гид и тренажер по командам Git для быстрого освоения ветвления и слияния.</p>
+          <a href="https://git-scm.com/book/ru/v2" target="_blank" class="btn-link">Перейти <i class="bi bi-box-arrow-up-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 3: Шпаргалка по программированию -->
+    <section id="cheatsheet" class="content-section">
+      <div class="section-header">
+        <i class="bi bi-file-earmark-code section-icon"></i>
+        <h2>Шпаргалка программиста</h2>
+      </div>
+      <p class="section-description">Сравнительная таблица основных типов данных в языках JavaScript и Python, которые активно изучаются в первом семестре.</p>
+      
+      <div class="cheatsheet-container">
+        <!-- Таблица типов данных -->
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Категория данных</th>
+                <th>Тип в JavaScript</th>
+                <th>Тип в Python</th>
+                <th>Описание и пример</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Категория"><strong>Целые числа</strong></td>
+                <td data-label="JavaScript"><code>Number</code></td>
+                <td data-label="Python"><code>int</code></td>
+                <td data-label="Пример">Любые целые значения без точки: <code>42</code>, <code>-10</code>.</td>
+              </tr>
+              <tr>
+                <td data-label="Категория"><strong>Дробные числа</strong></td>
+                <td data-label="JavaScript"><code>Number</code></td>
+                <td data-label="Python"><code>float</code></td>
+                <td data-label="Пример">Числа с плавающей точкой: <code>3.14</code>, <code>-0.001</code>.</td>
+              </tr>
+              <tr>
+                <td data-label="Категория"><strong>Строки</strong></td>
+                <td data-label="JavaScript"><code>String</code></td>
+                <td data-label="Python"><code>str</code></td>
+                <td data-label="Пример">Текстовые значения в кавычках: <code>"Привет"</code>.</td>
+              </tr>
+              <tr>
+                <td data-label="Категория"><strong>Булевы (логические)</strong></td>
+                <td data-label="JavaScript"><code>Boolean</code></td>
+                <td data-label="Python"><code>bool</code></td>
+                <td data-label="Пример">Логическое Да/Нет: <code>true/false</code> (JS) или <code>True/False</code> (Python).</td>
+              </tr>
+              <tr>
+                <td data-label="Категория"><strong>Списки / Массивы</strong></td>
+                <td data-label="JavaScript"><code>Array</code> (Объект)</td>
+                <td data-label="Python"><code>list</code></td>
+                <td data-label="Пример">Упорядоченная последовательность: <code>[1, 2, 3]</code>.</td>
+              </tr>
+              <tr>
+                <td data-label="Категория"><strong>Словари / Объекты</strong></td>
+                <td data-label="JavaScript"><code>Object</code></td>
+                <td data-label="Python"><code>dict</code></td>
+                <td data-label="Пример">Пары "ключ-значение": <code>{"name": "Alex"}</code>.</td>
+              </tr>
+              <tr>
+                <td data-label="Категория"><strong>Пустое значение</strong></td>
+                <td data-label="JavaScript"><code>null</code> / <code>undefined</code></td>
+                <td data-label="Python"><code>None</code></td>
+                <td data-label="Пример">Обозначает намеренное отсутствие какого-либо значения.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Дополнительный подраздел: Базовые команды Git -->
+        <div class="git-quick-sheet">
+          <h3><i class="bi bi-git"></i> Быстрый старт в Git</h3>
+          <div class="git-commands-grid">
+            <div class="git-command-card">
+              <code>git init</code>
+              <p>Создает новый локальный репозиторий в текущей папке проекта.</p>
+            </div>
+            <div class="git-command-card">
+              <code>git status</code>
+              <p>Показывает состояние рабочей директории и отслеживаемые файлы.</p>
+            </div>
+            <div class="git-command-card">
+              <code>git add .</code>
+              <p>Подготавливает (индексирует) все измененные файлы для коммита.</p>
+            </div>
+            <div class="git-command-card">
+              <code>git commit -m "сообщение"</code>
+              <p>Сохраняет индексированные изменения с описанием проделанной работы.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 4: База знаний (Интерактивный генератор терминов) -->
+    <section id="term-generator" class="content-section">
+      <div class="section-header">
+        <i class="bi bi-brain section-icon"></i>
+        <h2>База знаний первокурсника</h2>
+      </div>
+      <p class="section-description">Освойте ключевой ИТ-глоссарий первого семестра. Нажмите кнопку, чтобы разобрать сложный профессиональный термин или концепт!</p>
+      
+      <!-- Интерактивная карточка термина (JS Динамический элемент А) -->
+      <div class="term-widget">
+        <div class="term-display" id="term-card">
+          <div class="term-icon-box">
+            <i class="bi bi-lightbulb-fill" id="term-icon"></i>
+          </div>
+          <h3 class="term-title" id="term-title">Готовы к обучению?</h3>
+          <p class="term-definition" id="term-def">Нажмите кнопку ниже, чтобы отобразить случайный термин, его подробное определение и важность для будущего ИТ-специалиста.</p>
+          <div class="term-meta" id="term-meta">Категория: Общее</div>
+        </div>
+        
+        <div class="widget-controls">
+          <button id="next-term-btn" class="btn-primary">
+            <i class="bi bi-dice-5"></i> Получить случайный термин
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-info">
+        <p class="footer-copy">&copy; 2026 Сайт-помощник ИСП. Все права защищены.</p>
+        <p class="footer-student">Разработчик: Александров Ярослав, группа 1ИП-1-25</p>
+      </div>
+      <div class="footer-credits">
+        <p>Создано в учебных целях для студентов 1 курса специальности ИСП.</p>
+        <p class="ai-credit">
+          <i class="bi bi-cpu-fill"></i> Проект разработан при поддержке ИИ агентов <strong>Claude + Gemini</strong>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Подключение файла интерактивного сценария -->
+  <script src="script.js"></script>
+</body>
+</html>
